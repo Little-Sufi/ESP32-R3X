@@ -299,6 +299,8 @@
       if (matchFree) state.telemetry.freeHeap = Math.round(parseInt(matchFree[1]) / 1024);
       updateTelemetryUI();
     }
+  }
+
   // --- PC Hardware Serial Bridge Engine (Local Network Link) ---
   let lastBridgeLogCount = 0;
   async function connectBridge() {
