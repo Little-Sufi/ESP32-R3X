@@ -46,12 +46,18 @@ if (modelSwitch) {
 function createViewer(root, canvas, url) {
   const status = root.querySelector(".viewer__status");
 
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-    powerPreference: "high-performance",
-  });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
+  } catch {
+    setStatus("3D preview unavailable (WebGL disabled) — scroll to Hardware Photos below.");
+    return { load() {} };
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -219,8 +225,12 @@ function createViewer(root, canvas, url) {
       const res = await fetch(nextUrl);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-      setStatus("Processing model…");
+      const total = Number(res.headers.get("content-length") || 0);
+      if (total > 0) {
+        setStatus(`Downloading model (${(total / 1048576).toFixed(1)} MB)…`);
+      }
       const buffer = await res.arrayBuffer();
+      setStatus("Processing 3D geometry…");
       const gltf = await loader.parseAsync(buffer, nextUrl);
       if (token !== loadToken) return; // a newer load superseded this one
 

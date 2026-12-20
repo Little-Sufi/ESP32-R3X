@@ -27,6 +27,7 @@
   };
 
   let repoVersion = "3.0";
+  let releaseAssets = {};
   let firmwareReady = true;
 
   function formatCount(n) {

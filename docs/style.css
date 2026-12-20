@@ -13,7 +13,7 @@
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --pixel: "Doto", "JetBrains Mono", ui-monospace, monospace;
   --radius: 12px;
-  --maxw: 1120px;
+  --maxw: 1220px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,11 +82,11 @@ a { color: inherit; }
 .nav__inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 
 .nav__brand {
@@ -94,12 +94,15 @@ a { color: inherit; }
   align-items: center;
   gap: 10px;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav__logo {
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 .nav__logo em { color: var(--accent); font-style: normal; }
 
@@ -111,22 +114,27 @@ a { color: inherit; }
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid rgba(238, 58, 23, 0.3);
+  white-space: nowrap;
 }
 
 .nav__links {
   display: flex;
-  gap: 28px;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
 }
 .nav__links a {
-  font-size: 0.9rem;
+  font-size: 0.83rem;
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.15s;
+  white-space: nowrap;
 }
 .nav__links a:hover { color: var(--fg); }
 
-.nav__actions { display: flex; align-items: center; gap: 12px; }
+.nav__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.nav__actions .btn { white-space: nowrap; }
 
 .nav__burger {
   display: none;
@@ -1099,7 +1107,7 @@ a { color: inherit; }
   .hw { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1180px) {
   .nav__links {
     display: none;
     position: absolute;
@@ -1115,9 +1123,20 @@ a { color: inherit; }
   .nav__links.is-open { display: flex; }
   .nav__links a { padding: 12px 24px; }
   .nav__burger { display: block; }
+}
 
+@media (max-width: 720px) {
   .hero { padding: 48px 20px 40px; }
   .section { padding: 64px 20px; }
+}
+
+@media (max-width: 560px) {
+  .nav__inner { padding: 12px 14px; gap: 10px; }
+  .nav__actions { gap: 8px; }
+  .nav__actions .btn--sm { padding: 7px 11px; font-size: 0.78rem; }
+  .nav__actions a[href*="patreon"] { display: none; }
+  .flasher__head, .flasher__meta { flex-wrap: wrap; gap: 10px; }
+  .flasher__releases { max-width: 100%; white-space: normal; }
 }
 
 /* ════════════════════════════════════════════
